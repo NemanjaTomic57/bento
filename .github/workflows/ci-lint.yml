@@ -1,0 +1,41 @@
+---
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  markdown-lint:
+    uses: chef/github-workflows/.github/workflows/markdown-lint.yml@main
+
+  markdown-link-checker:
+    uses: chef/github-workflows/.github/workflows/markdown-link-checker.yml@main
+
+  yaml-lint:
+    uses: chef/github-workflows/.github/workflows/yaml-lint.yml@main
+
+  json-lint:
+    uses: chef/github-workflows/.github/workflows/json-lint.yml@main
+
+  xml-lint:
+    uses: chef/github-workflows/.github/workflows/xml-lint.yml@main
+
+  shellcheck-lint:
+    uses: chef/github-workflows/.github/workflows/shellcheck-lint.yml@main
+
+  powershell-lint:
+    uses: chef/github-workflows/.github/workflows/powershell-lint.yml@main
+
+  codespell:
+    name: Check for spelling errors
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+      - name: Codespell
+        uses: codespell-project/actions-codespell@v2
